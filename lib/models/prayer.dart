@@ -15,6 +15,80 @@ String? prayerCategoryBucketKey(String? category) {
   }
 }
 
+/// Category screens that show sub-headings ([prayerCategorySubsectionKeys]) before prayer rows.
+bool prayerCategoryBucketUsesSubsections(String bucketKey) {
+  return bucketKey == '__shabbat_holidays' || bucketKey == '__jewish_songs';
+}
+
+/// Ordered metadata `category` keys for sub-headings inside [bucketKey] (Shabbat & Holidays, Jewish Songs).
+List<String> prayerCategorySubsectionKeys(String bucketKey) {
+  switch (bucketKey) {
+    case '__shabbat_holidays':
+      return const <String>['shabbat', 'holidays', 'hanukkah'];
+    case '__jewish_songs':
+      return const <String>['non_prayer_songs', 'camp_youth'];
+    default:
+      return const <String>[];
+  }
+}
+
+/// User-facing subsection title for a metadata [category] key (or `__other` for misc. in that bucket).
+String prayerCategorySubsectionDisplayName(String subsectionKey) {
+  switch (subsectionKey.toLowerCase()) {
+    case 'shabbat':
+      return 'Shabbat';
+    case 'holidays':
+      return 'Holidays';
+    case 'hanukkah':
+      return 'Hanukkah';
+    case 'non_prayer_songs':
+      return 'Songs';
+    case 'camp_youth':
+      return 'Camp & youth';
+    case '__other':
+      return 'Other';
+    default:
+      return subsectionKey;
+  }
+}
+
+/// Groups prayers already filtered to [bucketKey] into subsection lists (fixed order; unknown keys → `__other`).
+List<MapEntry<String, List<PrayerListItem>>> groupPrayersByBucketSubsections(
+  List<PrayerListItem> items,
+  String bucketKey,
+) {
+  final List<String> ordered = prayerCategorySubsectionKeys(bucketKey);
+  if (ordered.isEmpty) {
+    return <MapEntry<String, List<PrayerListItem>>>[
+      MapEntry<String, List<PrayerListItem>>('', items),
+    ];
+  }
+  final Map<String, List<PrayerListItem>> map = <String, List<PrayerListItem>>{
+    for (final String k in ordered) k: <PrayerListItem>[],
+  };
+  final List<PrayerListItem> other = <PrayerListItem>[];
+  for (final PrayerListItem p in items) {
+    final String? raw = p.category?.toLowerCase();
+    if (raw != null && map.containsKey(raw)) {
+      map[raw]!.add(p);
+    } else {
+      other.add(p);
+    }
+  }
+  final List<MapEntry<String, List<PrayerListItem>>> result =
+      <MapEntry<String, List<PrayerListItem>>>[];
+  for (final String k in ordered) {
+    final List<PrayerListItem> list = map[k]!;
+    if (list.isNotEmpty) {
+      result.add(MapEntry<String, List<PrayerListItem>>(k, list));
+    }
+  }
+  if (other.isNotEmpty) {
+    result.add(MapEntry<String, List<PrayerListItem>>('__other', other));
+  }
+  return result;
+}
+
 /// Section title for the prayer list (bucket key from [prayerCategoryBucketKey] or raw metadata).
 String prayerCategoryDisplayName(String? category) {
   if (category == null || category.isEmpty) return 'Prayers';

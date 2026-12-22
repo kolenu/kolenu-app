@@ -429,7 +429,72 @@ class _PrayerListScreenState extends State<PrayerListScreen> {
 
   List<Widget> _buildGroupedPrayerTiles(ThemeData theme) {
     final List<PrayerListItem> source = _visiblePrayers;
-    if (widget.categoryBucket != null) {
+    final String? bucket = widget.categoryBucket;
+
+    if (bucket != null && prayerCategoryBucketUsesSubsections(bucket)) {
+      final List<MapEntry<String, List<PrayerListItem>>> subgroups =
+          groupPrayersByBucketSubsections(source, bucket);
+      return subgroups
+          .map(
+            (MapEntry<String, List<PrayerListItem>> entry) => Padding(
+              padding: const EdgeInsets.only(bottom: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 0, bottom: 8),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 20,
+                          height: 2,
+                          margin: const EdgeInsets.only(right: 8),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primary,
+                            borderRadius: BorderRadius.circular(1),
+                          ),
+                        ),
+                        Text(
+                          prayerCategorySubsectionDisplayName(entry.key)
+                              .toUpperCase(),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            fontSize: 11,
+                            letterSpacing: 0.12,
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.surfaceContainerLow,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Column(
+                        children: [
+                          for (int idx = 0; idx < entry.value.length; idx++) ...[
+                            _buildPrayerRow(
+                              theme,
+                              entry.value[idx],
+                              showDivider: idx < entry.value.length - 1,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+          .toList();
+    }
+
+    if (bucket != null) {
       return [
         Padding(
           padding: const EdgeInsets.only(bottom: 20),

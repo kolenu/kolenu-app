@@ -116,4 +116,55 @@ void main() {
       expect(content.sentenceEndWordIndex(1), 9);
     });
   });
+
+  group('Category buckets and subsections', () {
+    test('prayerCategoryBucketUsesSubsections marks combined buckets', () {
+      expect(prayerCategoryBucketUsesSubsections('__shabbat_holidays'), isTrue);
+      expect(prayerCategoryBucketUsesSubsections('__jewish_songs'), isTrue);
+      expect(prayerCategoryBucketUsesSubsections('daily'), isFalse);
+    });
+
+    test('groupPrayersByBucketSubsections orders Shabbat & Holidays keys', () {
+      final List<PrayerListItem> items = <PrayerListItem>[
+        const PrayerListItem(id: 'h', category: 'hanukkah'),
+        const PrayerListItem(id: 's', category: 'shabbat'),
+        const PrayerListItem(id: 'y', category: 'holidays'),
+      ];
+      final List<MapEntry<String, List<PrayerListItem>>> g =
+          groupPrayersByBucketSubsections(items, '__shabbat_holidays');
+      expect(
+        g.map((MapEntry<String, List<PrayerListItem>> e) => e.key).toList(),
+        <String>['shabbat', 'holidays', 'hanukkah'],
+      );
+      expect(g[0].value.single.id, 's');
+      expect(g[1].value.single.id, 'y');
+      expect(g[2].value.single.id, 'h');
+    });
+
+    test('groupPrayersByBucketSubsections orders Jewish Songs keys', () {
+      final List<PrayerListItem> items = <PrayerListItem>[
+        const PrayerListItem(id: 'c', category: 'camp_youth'),
+        const PrayerListItem(id: 'n', category: 'non_prayer_songs'),
+      ];
+      final List<MapEntry<String, List<PrayerListItem>>> g =
+          groupPrayersByBucketSubsections(items, '__jewish_songs');
+      expect(
+        g.map((MapEntry<String, List<PrayerListItem>> e) => e.key).toList(),
+        <String>['non_prayer_songs', 'camp_youth'],
+      );
+      expect(g[0].value.single.id, 'n');
+      expect(g[1].value.single.id, 'c');
+    });
+
+    test('misc metadata in bucket becomes __other last', () {
+      final List<PrayerListItem> items = <PrayerListItem>[
+        const PrayerListItem(id: 's', category: 'shabbat'),
+        const PrayerListItem(id: 'bad', category: 'typo'),
+      ];
+      final List<MapEntry<String, List<PrayerListItem>>> g =
+          groupPrayersByBucketSubsections(items, '__shabbat_holidays');
+      expect(g.last.key, '__other');
+      expect(g.last.value.single.id, 'bad');
+    });
+  });
 }
