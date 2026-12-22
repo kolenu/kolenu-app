@@ -108,7 +108,7 @@ Official App Store builds include access to licensed audio distributed via secur
 
 ### Trademark Notice
 
-“Kolenu” and the Kolenu logo are trademarks of the DigiMint Inc.
+“Kolenu” and the Kolenu logo are trademarks of the Kolenu project.
 
 This license does not grant permission to use the project name, logo,
 or branding for derivative works or distributions.

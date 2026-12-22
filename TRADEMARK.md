@@ -1,7 +1,7 @@
 # Trademark Policy
 
 The name **Kolenu**, the Kolenu logo, and related branding are trademarks
-of the **DigiMint Inc.**.
+of the **Kolenu project**.
 
 ## What this means
 
@@ -35,4 +35,4 @@ many well-known projects.
 
 ---
 
-© 2026 DigiMint Inc.
+© 2026 the Kolenu project

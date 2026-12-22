@@ -2,7 +2,7 @@
 
 ## 1. Ownership of Original Content
 
-All original audio recordings and the "Kolenu" brand name are Copyright © 2026 **DigiMint Inc.** All Rights Reserved. No part of this application may be reproduced or redistributed without express written permission.
+All original audio recordings and the "Kolenu" brand name are Copyright © 2026 **the Kolenu project**. All Rights Reserved. No part of this application may be reproduced or redistributed without express written permission.
 
 ## 2. Liturgical Text & Public Domain
 
@@ -47,7 +47,7 @@ Upon receipt of a valid report, we will promptly investigate and, if confirmed, 
 
 ## 6. Limitation of Liability
 
-This app is provided for educational and spiritual purposes "as is" without warranties of any kind. **DigiMint Inc.** shall not be liable for any errors in the text or audio, nor for any damages arising from the use of this application.
+This app is provided for educational and spiritual purposes "as is" without warranties of any kind. **The Kolenu project** shall not be liable for any errors in the text or audio, nor for any damages arising from the use of this application.
 
 ## 7. Choice of Law
 

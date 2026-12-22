@@ -9,7 +9,7 @@ class LegalText {
 
   static const String copyrightIpTitle = 'Copyright & IP Protection';
   static const String copyrightIpContent =
-      'All original audio recordings and the "Kolenu" brand name are Copyright © 2026 DigiMint Inc. All Rights Reserved.\n\n'
+      'All original audio recordings and the "Kolenu" brand name are Copyright © 2026 the Kolenu project. All Rights Reserved.\n\n'
       'REPORTING IP VIOLATIONS:\n'
       'We respect intellectual property rights. If you believe your work is used without permission in this app, please report it immediately.\n\n'
       'Email: hello@kolenu.net\n'
@@ -44,15 +44,15 @@ class LegalText {
       '1. ACCEPTANCE OF TERMS\n'
       'By downloading, installing, accessing, or using Kolenu (the "App"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the App.\n\n'
       '2. PERMITTED USE\n'
-      'You may use the App for personal, non-commercial, educational, and religious study purposes only. You may not copy, reproduce, modify, reverse engineer, distribute, sell, sublicense, or otherwise exploit the App or any part of it without prior written permission from DigiMint Inc.\n\n'
+      'You may use the App for personal, non-commercial, educational, and religious study purposes only. You may not copy, reproduce, modify, reverse engineer, distribute, sell, sublicense, or otherwise exploit the App or any part of it without prior written permission from the Kolenu project.\n\n'
       '3. INTELLECTUAL PROPERTY\n'
-      'The App and its software, design, text, images, trademarks, and other materials are owned by DigiMint Inc. or its licensors and are protected by applicable intellectual property laws. Certain materials (including, where applicable, audio recordings, prayers, melodies, and playlists) may be proprietary and/or licensed from third parties and are not granted under the App software license except as expressly stated.\n\n'
+      'The App and its software, design, text, images, trademarks, and other materials are owned by the Kolenu project or its licensors and are protected by applicable intellectual property laws. Certain materials (including, where applicable, audio recordings, prayers, melodies, and playlists) may be proprietary and/or licensed from third parties and are not granted under the App software license except as expressly stated.\n\n'
       '4. NO USER UPLOADS (CURRENT VERSION)\n'
       'The current version of the App does not permit user-generated content uploads. If such features are added in the future, additional terms may apply.\n\n'
       '5. DISCLAIMER OF WARRANTIES\n'
       'The App is provided "as is" and "as available," without warranties of any kind, express or implied, including without limitation warranties of merchantability, fitness for a particular purpose, non-infringement, availability, or accuracy.\n\n'
       '6. LIMITATION OF LIABILITY\n'
-      'To the maximum extent permitted by law, DigiMint Inc. and its affiliates, officers, employees, and licensors are not liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, goodwill, or profits, arising out of or related to your use of, or inability to use, the App.\n\n'
+      'To the maximum extent permitted by law, the Kolenu project and its contributors and licensors are not liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, goodwill, or profits, arising out of or related to your use of, or inability to use, the App.\n\n'
       '7. GOVERNING LAW AND JURISDICTION\n'
       'These Terms are governed by the laws of the Province of British Columbia and the federal laws of Canada applicable therein. Any dispute arising out of or relating to these Terms shall be brought exclusively in the courts located in Vancouver or Richmond, British Columbia, Canada.\n\n'
       '8. CHANGES TO TERMS\n'
@@ -61,7 +61,7 @@ class LegalText {
       'For questions about these Terms, contact: hello@kolenu.net';
 
   static const String supportDisclaimer =
-      'Kolenu is developed by DigiMint Inc. It is not a registered '
+      'Kolenu is an independent educational project. It is not a registered '
       'nonprofit organization. Donations and in-app purchases support '
       'development and hosting costs.';
 
@@ -76,7 +76,7 @@ class LegalText {
       '• Licensed or proprietary religious material\n\n'
       'All religious texts, audio recordings, and associated metadata used by the Kolenu app are proprietary and/or used under separate licenses and permissions.\n\n'
       'TRADEMARK NOTICE:\n'
-      '"Kolenu" and the Kolenu logo are trademarks of DigiMint Inc. This license does not grant permission to use the name, logo, or branding for derivative works or distributions without permission.';
+      '"Kolenu" and the Kolenu logo are trademarks of the Kolenu project. This license does not grant permission to use the name, logo, or branding for derivative works or distributions without permission.';
 
   static const String licenseTitle = 'License (BSL 1.2)';
   static const String licenseContent =
