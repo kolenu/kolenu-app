@@ -12,6 +12,10 @@ class CdnConfig {
 
   /// CDN base URL. Set to your R2/Cloudflare CDN URL.
   /// Example: 'https://your-bucket.r2.cloudflarestorage.com/kolenu/'
+  ///
+  /// Taken down 2026-12-22: `cloud.kolenu.net`, Worker `audio-gatekeeper`,
+  /// and R2 bucket `kolenu-audio` were deleted. Rebuild notes live in
+  /// kolenu-workspace `cdn/README.md` and `doc/cloudflare.md`.
   static String? get cdnBaseUrl =>
       'https://cloud.kolenu.net/${EnvConfig.release}/';
 

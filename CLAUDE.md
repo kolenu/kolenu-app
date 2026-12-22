@@ -49,7 +49,7 @@ Content is structured around prayers with word-level timestamps. Two content sou
 
 1. **Bundled assets** (`assets/audio/`): `index.json` lists prayers; each prayer folder has `words.json` (word timing array) and optionally `text.json` (display text with lines). Audio files are plain `.mp3`.
 
-2. **Cloud CDN** (`cloud.kolenu.net/{release}/`): `index.json` lists songs in `{category}/{songId}` folder layout. Audio is AES-256-CBC encrypted `.enc` files. `CloudIndexService` fetches and caches the index; `SongDownloadService` downloads song folders on demand; `AudioDecryptionService` decrypts using `KOLENU_AUDIO_KEY` before playback.
+2. **Cloud CDN** (`cloud.kolenu.net/{release}/`): `index.json` lists songs in `{category}/{songId}` folder layout. Audio is AES-256-CBC encrypted `.enc` files. `CloudIndexService` fetches and caches the index; `SongDownloadService` downloads song folders on demand; `AudioDecryptionService` decrypts using `KOLENU_AUDIO_KEY` before playback. **Taken down 2026-12-22** — live CDN deleted; rebuild from kolenu-workspace `cdn/README.md`.
 
 `PrayerService` loads content from both assets and local downloads. Cloud content takes priority when available.
 
